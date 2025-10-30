@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑钰庭的个人日志 - 武夷学院</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+        
+        .profile-info h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .time-display {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .time-display #date {
+            font-size: 16px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        /* 日历样式 */
+        .calendar {
+            grid-column: 1 / 2;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-nav {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--light-color);
+        }
+        
+        .today {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .other-month {
+            color: #bdc3c7;
+        }
+        
+        /* 日记样式 */
+        .diary {
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+        }
+        
+        @media (max-width: 768px) {
+            .diary {
+                grid-column: 1 / 2;
+                grid-row: auto;
+            }
+        }
+        
+        .diary-entries {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .diary-entry {
+            padding: 10px;
+            border-left: 3px solid var(--secondary-color);
+            margin-bottom: 10px;
+            background-color: var(--light-color);
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .diary-entry h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .diary-entry p {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .diary-input {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .diary-input input,
+        .diary-input textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .diary-input textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .diary-input button {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .diary-input button:hover {
+            background: #27ae60;
+        }
+        
+        /* 课程表样式 */
+        .timetable {
+            grid-column: 1 / 2;
+        }
+        
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: 60px repeat(5, 1fr);
+            gap: 5px;
+        }
+        
+        .timetable-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        
+        .timetable-cell {
+            background: var(--light-color);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .timetable-cell.empty {
+            background: transparent;
+        }
+        
+        .timetable-cell.current {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .course-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .course-location {
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        
+        /* 底部信息 */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .time-display {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .timetable-grid {
+                grid-template-columns: 40px repeat(5, 1fr);
+                font-size: 12px;
+            }
+            
+            .timetable-cell {
+                padding: 5px;
+                min-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="profile">
+                    <div class="profile-img">郑</div>
+                    <div class="profile-info">
+                        <h1>郑钰庭的个人日志</h1>
+                        <p>武夷学院 - 文化产业管理专业</p>
+                    </div>
+                </div>
+                <div class="time-display">
+                    <div id="time">00:00:00</div>
+                    <div id="date">2023年1月1日 星期一</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card calendar">
+                <h2>日历</h2>
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prev-month">&lt; 上个月</button>
+                    <h3 id="current-month">2023年10月</h3>
+                    <button class="calendar-nav" id="next-month">下个月 &gt;</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>日</div>
+                    <div>一</div>
+                    <div>二</div>
+                    <div>三</div>
+                    <div>四</div>
+                    <div>五</div>
+                    <div>六</div>
+                </div>
+                <div class="calendar-days" id="calendar-days">
+                    <!-- 日历日期将通过JavaScript生成 -->
+                </div>
+            </div>
+            
+            <div class="card diary">
+                <h2>日记</h2>
+                <div class="diary-entries" id="diary-entries">
+                    <!-- 日记条目将通过JavaScript生成 -->
+                </div>
+                <div class="diary-input">
+                    <input type="text" id="diary-title" placeholder="日记标题">
+                    <textarea id="diary-content" placeholder="写下今天的想法..."></textarea>
+                    <button id="add-diary">添加日记</button>
+                </div>
+            </div>
+            
+            <div class="card timetable">
+                <h2>课程表</h2>
+                <div class="timetable-grid">
+                    <!-- 课程表将通过JavaScript生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 郑钰庭 - 武夷学院文化产业管理专业 | 个人日志网站</p>
+        </footer>
+    </div>
+
+    <script>
+        // 更新时间显示
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('time');
+            const dateElement = document.getElementById('date');
+            
+            // 格式化时间
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // 格式化日期
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekday = weekdays[now.getDay()];
+            
+            timeElement.textContent = `${hours}:${minutes}:${seconds}`;
+            dateElement.textContent = `${year}年${month}月${day}日 ${weekday}`;
+        }
+        
+        // 初始化时间显示
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // 日历功能
+        let currentDate = new Date();
+        let currentYear = currentDate.getFullYear();
+        let currentMonth = currentDate.getMonth();
+        
+        function renderCalendar() {
+            const calendarDays = document.getElementById('calendar-days');
+            const currentMonthElement = document.getElementById('current-month');
+            
+            // 清空日历
+            calendarDays.innerHTML = '';
+            
+            // 更新月份显示
+            currentMonthElement.textContent = `${currentYear}年${currentMonth + 1}月`;
+            
+            // 获取当月第一天和最后一天
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            
+            // 获取当月第一天是星期几（0-6，0是星期日）
+            const firstDayIndex = firstDay.getDay();
+            
+            // 获取上个月的最后几天
+            const prevLastDay = new Date(currentYear, currentMonth, 0).getDate();
+            
+            // 获取下个月的前几天
+            const nextDays = 7 - lastDay.getDay() - 1;
+            
+            // 上个月的日期
+            for (let i = firstDayIndex; i > 0; i--) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day', 'other-month');
+                dayElement.textContent = prevLastDay - i + 1;
+                calendarDays.appendChild(dayElement);
+            }
+            
+            // 当月的日期
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day');
+                
+                // 标记今天
+                if (currentYear === currentDate.getFullYear() && 
+                    currentMonth === currentDate.getMonth() && 
+                    i === currentDate.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                dayElement.textContent = i;
+                calendarDays.appendChild(dayElement);
+            }
+            
+            // 下个月的日期
+            for (let i = 1; i <= nextDays; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day', 'other-month');
+                dayElement.textContent = i;
+                calendarDays.appendChild(dayElement);
+            }
+        }
+        
+        // 初始化日历
+        renderCalendar();
+        
+        // 日历导航
+        document.getElementById('prev-month').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        });
+        
+        document.getElementById('next-month').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        });
+        
+        // 日记功能
+        let diaryEntries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
+        
+        function renderDiaryEntries() {
+            const diaryEntriesContainer = document.getElementById('diary-entries');
+            diaryEntriesContainer.innerHTML = '';
+            
+            if (diaryEntries.length === 0) {
+                diaryEntriesContainer.innerHTML = '<p>暂无日记，开始记录你的生活吧！</p>';
+                return;
+            }
+            
+            // 按日期排序，最新的在前面
+            diaryEntries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            diaryEntries.forEach(entry => {
+                const entryElement = document.createElement('div');
+                entryElement.classList.add('diary-entry');
+                
+                const date = new Date(entry.date);
+                const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+                
+                entryElement.innerHTML = `
+                    <h3>${entry.title} - ${formattedDate}</h3>
+                    <p>${entry.content}</p>
+                `;
+                
+                diaryEntriesContainer.appendChild(entryElement);
+            });
+        }
+        
+        // 添加日记
+        document.getElementById('add-diary').addEventListener('click', () => {
+            const titleInput = document.getElementById('diary-title');
+            const contentInput = document.getElementById('diary-content');
+            
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+            
+            if (title && content) {
+                const newEntry = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    date: new Date().toISOString()
+                };
+                
+                diaryEntries.push(newEntry);
+                localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+                
+                titleInput.value = '';
+                contentInput.value = '';
+                
+                renderDiaryEntries();
+            } else {
+                alert('请填写日记标题和内容！');
+            }
+        });
+        
+        // 初始化日记
+        renderDiaryEntries();
+        
+        // 课程表数据
+        const timetableData = [
+            // 时间槽，课程数据
+            [
+                { time: '8:00-9:40', courses: [
+                    { name: '文化产业概论', location: '瑞樟1-101' },
+                    { name: '', location: '' },
+                    { name: '文化产业概论', location: '瑞樟1-101' },
+                    { name: '', location: '' },
+                    { name: '文化市场营销', location: '瑞樟2-205' }
+                ]}
+            ],
+            [
+                { time: '10:00-11:40', courses: [
+                    { name: '文化遗产保护', location: '瑞樟3-302' },
+                    { name: '文化政策法规', location: '瑞樟4-401' },
+                    { name: '文化遗产保护', location: '瑞樟3-302' },
+                    { name: '文化政策法规', location: '瑞樟4-401' },
+                    { name: '', location: '' }
+                ]}
+            ],
+            [
+                { time: '14:00-15:40', courses: [
+                    { name: '', location: '' },
+                    { name: '文化创意设计', location: '艺术楼201' },
+                    { name: '', location: '' },
+                    { name: '文化创意设计', location: '艺术楼201' },
+                    { name: '文化产业项目管理', location: '瑞樟5-503' }
+                ]}
+            ],
+            [
+                { time: '16:00-17:40', courses: [
+                    { name: '文化经济学', location: '瑞樟1-102' },
+                    { name: '', location: '' },
+                    { name: '文化经济学', location: '瑞樟1-102' },
+                    { name: '', location: '' },
+                    { name: '', location: '' }
+                ]}
+            ]
+        ];
+        
+        // 渲染课程表
+        function renderTimetable() {
+            const timetableGrid = document.querySelector('.timetable-grid');
+            timetableGrid.innerHTML = '';
+            
+            // 添加表头
+            const timeHeader = document.createElement('div');
+            timeHeader.classList.add('timetable-header');
+            timeHeader.textContent = '时间';
+            timetableGrid.appendChild(timeHeader);
+            
+            const weekdays = ['周一', '周二', '周三', '周四', '周五'];
+            weekdays.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.classList.add('timetable-header');
+                dayHeader.textContent = day;
+                timetableGrid.appendChild(dayHeader);
+            });
+            
+            // 添加课程
+            timetableData.forEach(timeSlot => {
+                // 时间列
+                const timeCell = document.createElement('div');
+                timeCell.classList.add('timetable-cell');
+                timeCell.textContent = timeSlot[0].time;
+                timetableGrid.appendChild(timeCell);
+                
+                // 课程列
+                timeSlot[0].courses.forEach(course => {
+                    const courseCell = document.createElement('div');
+                    
+                    if (course.name) {
+                        courseCell.classList.add('timetable-cell');
+                        courseCell.innerHTML = `
+                            <div class="course-name">${course.name}</div>
+                            <div class="course-location">${course.location}</div>
+                        `;
+                        
+                        // 标记当前课程（简单示例，实际应根据当前时间判断）
+                        const now = new Date();
+                        const currentHour = now.getHours();
+                        const currentMinute = now.getMinutes();
+                        
+                        // 这里只是简单示例，实际应根据课程时间判断
+                        if (timeSlot[0].time.includes('10:00') && now.getDay() === 2) {
+                            courseCell.classList.add('current');
+                        }
+                    } else {
+                        courseCell.classList.add('timetable-cell', 'empty');
+                    }
+                    
+                    timetableGrid.appendChild(courseCell);
+                });
+            });
+        }
+        
+        // 初始化课程表
+        renderTimetable();
+    </script>
+</body>
+</html>
